@@ -34,7 +34,13 @@ detect_os() {
     OS_TYPE="macos"
   elif [[ -f /etc/os-release ]]; then
     OS_TYPE="linux"
+
+    # Prevent /etc/os-release from clobbering script globals (notably VERSION)
+    local ID VERSION_ID VERSION
+
+    # shellcheck disable=SC1091
     . /etc/os-release
+
     DISTRO_ID="$ID"
     DISTRO_VERSION="${VERSION_ID:-}"
   else
